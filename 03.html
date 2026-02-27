@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let players = [
+            { name: "Player 1", goals: 30 },
+            { name: "Player 2", goals: 20 },
+            { name: "Player 3", goals: 15 },
+            { name: "Player 4", goals: 21 }
+        ];
+
+        function getFilteredTotalGoals(minGoals, teamPlayers) {
+
+            let filteredPlayers = teamPlayers.filter(function (player) {
+                return player.goals >= minGoals;
+            });
+
+            let totalGoals = filteredPlayers.reduce(function (sum, player) {
+                return sum + player.goals;
+            }, 0);
+
+            return totalGoals;
+        }
+
+        let result1 = getFilteredTotalGoals(5, players);
+        console.log("Tổng các bàn thắng của các cầu thủ đạt đủ chỉ tiêu là :", result1);
+
+        let result2 = getFilteredTotalGoals(50, players);
+        console.log("Tổng các bàn thắng của các cầu thủ đạt đủ chỉ tiêu là :", result2);
+    </script>
+</body>
+
+</html>
